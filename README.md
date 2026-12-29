@@ -1,4 +1,4 @@
-# Production-ready WordPress Deployment with Docker on AWS EC2
+# WordPress Deployment with Docker on AWS EC2
 
 ![AWS](https://img.shields.io/badge/AWS-EC2-orange)
 ![Docker](https://img.shields.io/badge/Docker-Compose-blue)
@@ -7,7 +7,7 @@
 
 ## Overview
 
-This project demonstrates a production-style deployment of a WordPress application on AWS EC2 using Docker Compose and MySQL.
+This lab project demonstrates a deployment of a WordPress application on AWS EC2 using Docker Compose and MySQL.
 
 The environment includes:
 
@@ -31,7 +31,7 @@ Client → Internet → AWS EC2 → Docker Compose → WordPress Container + MyS
    - Port 80 (HTTP)
 3. Connect to the instance via SSH
 4. Install Docker and Docker Compose
-5. Create the `docker-compose.yml` file
+5. Create the `docker-compose.yml` file and a `.env` file based on `.env.example`
 6. Start the containers with Docker Compose
 7. Validate container health and public access
 
@@ -39,6 +39,8 @@ Client → Internet → AWS EC2 → Docker Compose → WordPress Container + MyS
 
 ```bash
 sudo systemctl stop nginx
+cp .env.example .env
+nano .env   # set your own passwords
 sudo docker compose up -d
 sudo docker ps
 curl localhost
@@ -50,6 +52,7 @@ curl localhost
   - SSH (Port 22)
   - HTTP (Port 80)
 - Containers isolated inside Docker networking
+- Database passwords loaded from a local `.env` file, which is not versioned
 
 ## Why Docker?
 
@@ -88,17 +91,18 @@ During deployment, I solved the following issues:
 
 ## Result
 
-The WordPress application was successfully deployed and made accessible through the EC2 public IP.
+The WordPress application was deployed and accessed through the EC2 public IP. The lab environment is not kept online.
 
-- Public URL
-- http://54.210.157.136
-- Admin URL
-- http://54.210.157.136/wp-admin
+## Limitations and Next Steps
+
+- HTTP only: add TLS (HTTPS)
+- Restrict SSH access to a trusted IP
+- Single instance with no backups
 
 ## Screenshots
 
-### WordPress Home
-![WordPress Home](screenshots/wordpress-home.png)
+### WordPress Initial Setup
+![WordPress Initial Setup](screenshots/wordpress-home.png)
 
 ### WordPress Dashboard
 ![WordPress Dashboard](screenshots/wordpress-dashboard.png)
